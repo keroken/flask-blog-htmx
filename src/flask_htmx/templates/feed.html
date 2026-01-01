@@ -1,0 +1,5 @@
+{% extends "base.html" %} {% block content %}
+<main class="feed-entries">
+  {{ render_partial("partials/entry_page.html", entries=entries) }}
+</main>
+{% endblock content %}

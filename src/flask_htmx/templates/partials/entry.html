@@ -1,0 +1,27 @@
+<article class="feed-entry">
+  {% if media_content and media_content|length > 0 and
+  media_content[0].get('url') %}
+  <img
+    class="entry-image"
+    src="{{ media_content[0]['url'] }}"
+    alt="{{ title or 'Feed entry' }}"
+  />
+  {% endif %}
+  <div class="feed-entry-content">
+    {% if title %}
+    <h2>{{ title }}</h2>
+    {% endif %} {% if author or published %}
+    <p class="published-date">
+      {% if author %} Published by
+      <span class="author-name">{{ author }}</span>{% if published %} on{% endif
+      %} {% endif %} {% if published %}
+      <span class="published-time">{{ published }}</span>
+      {% endif %}
+    </p>
+    {% endif %} {% if summary %}
+    <div class="summary">{{ summary | safe }}</div>
+    {% endif %} {% if link %}
+    <a href="{{ link }}" class="read-link" target="_blank">Read article</a>
+    {% endif %}
+  </div>
+</article>

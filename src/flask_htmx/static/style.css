@@ -20,4 +20,55 @@ h1 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feed-entry {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.feed-entry h2 {
+  margin-top: 0;
+}
+
+.feed-entry-content {
+  margin-top: 15px;
+}
+
+.entry-image {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.published-date {
+  color: #666;
+  font-size: 0.9em;
+  margin: 10px 0;
+}
+
+.author-name,
+.published-time {
+  font-weight: 600;
+}
+
+.summary {
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.read-link {
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+.read-link:hover {
+  color: #0052a3;
 }

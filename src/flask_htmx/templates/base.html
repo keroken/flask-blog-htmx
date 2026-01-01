@@ -3,44 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RSS Feed Reader</title>
+    <title>Feed reader</title>
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
     />
-    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script src="https://unpkg.com/htmx.org@3.1.0"></script>
     <script src="https://unpkg.com/alpinejs" defer></script>
   </head>
   <body>
-    <div class="container">
-      <h1>
-        {% if feed.feed and feed.feed.title %}{{ feed.feed.title }}{% else %}RSS
-        Feed Reader{% endif %}
-      </h1>
-
-      <div class="feed-entries">
-        {% if feed.entries %} {% for entry in feed.entries %}
-        <article class="feed-entry">
-          <h2>
-            <a href="{{ entry.link }}" target="_blank">{{ entry.title }}</a>
-          </h2>
-          {% if entry.published %}
-          <p class="published-date">{{ entry.published }}</p>
-          {% endif %} {% if entry.summary %}
-          <div class="summary">{{ entry.summary | safe }}</div>
-          {% endif %} {% if show_images %} {% if entry.media_content %}
-          <div class="entry-images">
-            {% for media in entry.media_content %} {% if media.type and
-            media.type.startswith('image/') %}
-            <img src="{{ media.url }}" alt="{{ entry.title }}" />
-            {% endif %} {% endfor %}
-          </div>
-          {% endif %} {% endif %}
-        </article>
-        {% endfor %} {% else %}
-        <p>No feed entries available.</p>
-        {% endif %}
-      </div>
-    </div>
+    {% block content %} {% endblock content %}
   </body>
 </html>
