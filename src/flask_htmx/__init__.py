@@ -3,6 +3,7 @@ import feedparser
 import jinja_partials
 from time import time, mktime
 from typing import Optional
+from urllib.parse import quote, unquote
 
 # Cache configuration: refresh feeds every 5 minutes (300 seconds)
 CACHE_TTL = 300
@@ -126,9 +127,24 @@ def get_all_entries_sorted() -> list:
     all_entries.sort(key=get_sort_key, reverse=True)
     return all_entries
 
+def find_entry_by_url(entry_url: str):
+    """Find an entry by its URL across all feeds."""
+    # Ensure all feeds are loaded
+    for feed_url, feed_config in feeds.items():
+        get_feed_entries(feed_url, feed_config)
+        if entry_url in feed_config["entries"]:
+            return feed_config["entries"][entry_url]
+    return None
+
 def create_app():
   app = Flask(__name__)
   jinja_partials.register_extensions(app)
+  
+  # Add custom Jinja2 filter for URL encoding
+  @app.template_filter('urlencode')
+  def urlencode_filter(s):
+      """URL encode a string for use in URLs."""
+      return quote(str(s), safe='')
 
   @app.route("/")
   def index():
@@ -169,6 +185,27 @@ def create_app():
       return render_template("feed.html",
         feed=feed_config,
         entries=entries,
+        feeds=feeds
+      )
+
+  @app.route("/entry/<path:entry_url>")
+  def view_entry(entry_url: str):
+      """Display a single entry in detail view."""
+      # Decode the URL
+      decoded_url = unquote(entry_url)
+      
+      # Find the entry
+      entry = find_entry_by_url(decoded_url)
+      
+      if not entry:
+          abort(404, description=f"Entry not found: {decoded_url}")
+      
+      # Get image URL for the entry
+      entry_image = get_entry_image_url(entry)
+      
+      return render_template("entry_view.html",
+        entry=entry,
+        entry_image=entry_image,
         feeds=feeds
       )
 

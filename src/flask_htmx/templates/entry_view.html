@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% block content %}
+<main class="entry-view-container">
+  <article class="entry-view">
+    {% if entry_image %}
+    <div class="entry-view-image-container">
+      <img
+        class="entry-view-image"
+        src="{{ entry_image }}"
+        alt="{{ entry.title or 'Article' }}"
+      />
+    </div>
+    {% endif %}
+
+    <div class="entry-view-content">
+      {% if entry.title %}
+      <h1 class="entry-view-title">{{ entry.title }}</h1>
+      {% endif %} {% if entry.author or entry.published %}
+      <div class="entry-view-meta">
+        {% if entry.author %}
+        <span class="entry-view-author">
+          <strong>Author:</strong> {{ entry.author }}
+        </span>
+        {% endif %} {% if entry.published %}
+        <span class="entry-view-date">
+          <strong>Published:</strong> {{ entry.published }}
+        </span>
+        {% endif %}
+      </div>
+      {% endif %} {% if entry.summary %}
+      <div class="entry-view-summary">{{ entry.summary | safe }}</div>
+      {% endif %} {% if entry.content %}
+      <div class="entry-view-body">
+        {% for content_item in entry.content %} {% if content_item.value %} {{
+        content_item.value | safe }} {% elif content_item %} {{ content_item |
+        safe }} {% endif %} {% endfor %}
+      </div>
+      {% elif entry.description %}
+      <div class="entry-view-body">{{ entry.description | safe }}</div>
+      {% endif %} {% if entry.link %}
+      <div class="entry-view-footer">
+        <a
+          href="{{ entry.link }}"
+          class="entry-view-original-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read original article →
+        </a>
+        <a href="/" class="entry-view-back-link">← Back to home</a>
+      </div>
+      {% endif %}
+    </div>
+  </article>
+</main>
+{% endblock content %}

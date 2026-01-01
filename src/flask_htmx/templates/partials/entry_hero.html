@@ -22,7 +22,7 @@
     {% endif %} {% if summary %}
     <div class="hero-summary">{{ summary | safe }}</div>
     {% endif %} {% if link %}
-    <a href="{{ link }}" class="hero-link" target="_blank">Read article →</a>
+    <a href="/entry/{{ link | urlencode }}" class="hero-link">Read article →</a>
     {% endif %}
   </div>
 </article>
