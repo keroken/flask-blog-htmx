@@ -1,0 +1,28 @@
+<article class="hero-entry">
+  {% if image_url %}
+  <div class="hero-image-container">
+    <img
+      class="hero-image"
+      src="{{ image_url }}"
+      alt="{{ title or 'Feed entry' }}"
+    />
+  </div>
+  {% endif %}
+  <div class="hero-content">
+    {% if title %}
+    <h1 class="hero-title">{{ title }}</h1>
+    {% endif %} {% if author or published %}
+    <p class="hero-meta">
+      {% if author %}
+      <span class="hero-author">{{ author }}</span>
+      {% endif %} {% if published %}
+      <span class="hero-date">{{ published }}</span>
+      {% endif %}
+    </p>
+    {% endif %} {% if summary %}
+    <div class="hero-summary">{{ summary | safe }}</div>
+    {% endif %} {% if link %}
+    <a href="{{ link }}" class="hero-link" target="_blank">Read article →</a>
+    {% endif %}
+  </div>
+</article>

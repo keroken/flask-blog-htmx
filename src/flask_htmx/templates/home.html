@@ -1,0 +1,19 @@
+{% extends "base.html" %} {% block content %}
+<main class="home-container">
+  {% if latest_post %}
+  <section class="hero-section">
+    {{ render_partial("partials/entry_hero.html", title=latest_post.title,
+    published=latest_post.published, summary=latest_post.summary,
+    image_url=latest_post_image, author=latest_post.author,
+    link=latest_post.link ) }}
+  </section>
+  {% endif %} {% if other_posts %}
+  <section class="posts-section">
+    <h2 class="section-title">More Posts</h2>
+    <div class="feed-entries">
+      {{ render_partial("partials/entry_page.html", entries=other_posts) }}
+    </div>
+  </section>
+  {% endif %}
+</main>
+{% endblock content %}
